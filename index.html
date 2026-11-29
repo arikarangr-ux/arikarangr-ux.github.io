@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Arikaran G R — Embedded Software Engineer</title>
+<meta name="description" content="Arikaran G R — Senior Software Engineer: automotive ECUs, AUTOSAR, embedded firmware and connected medical devices. Automotive → Firmware → Cloud → Patient." />
+<meta property="og:title" content="Arikaran G R — Embedded & Medical IoT Engineer" />
+<meta property="og:description" content="5+ years across automotive ECUs (AUTOSAR, UDS, ISO 26262), machine vision and connected medical devices." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A0E14;
+    --bg-alt: #0D131B;
+    --panel: #111823;
+    --panel-2: #0D141C;
+    --border: rgba(232,238,246,0.10);
+    --border-strong: rgba(232,238,246,0.18);
+    --text: #E7ECF2;
+    --text-dim: #8B96A8;
+    --text-faint: #5B6576;
+    --amber: #E8A33D;
+    --amber-dim: rgba(232,163,61,0.14);
+    --teal: #3FD1C9;
+    --teal-dim: rgba(63,209,201,0.14);
+    --radius: 3px;
+    --disp: "Space Grotesk", sans-serif;
+    --mono: "JetBrains Mono", monospace;
+    --body: "Inter", sans-serif;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+
+  body{
+    background:
+      radial-gradient(1100px 500px at 15% -10%, rgba(232,163,61,0.06), transparent 60%),
+      radial-gradient(1100px 500px at 90% 0%, rgba(63,209,201,0.05), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; }
+  :focus-visible{ outline: 2px solid var(--amber); outline-offset: 3px; }
+
+  .wrap{ max-width: 1080px; margin:0 auto; padding: 0 28px; }
+
+  .ticked{ position:relative; }
+  .ticked::before, .ticked::after{
+    content:""; position:absolute; width:10px; height:10px; pointer-events:none;
+  }
+  .ticked::before{ top:-1px; left:-1px; border-top:1px solid var(--border-strong); border-left:1px solid var(--border-strong); }
+  .ticked::after{ bottom:-1px; right:-1px; border-bottom:1px solid var(--border-strong); border-right:1px solid var(--border-strong); }
+
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(10,14,20,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .brand{
+    font-family: var(--mono); font-size:13px; letter-spacing:0.04em; color:var(--text);
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .brand .dot{ color: var(--amber); }
+  .navlinks{ display:flex; gap:26px; font-family:var(--mono); font-size:12px; letter-spacing:0.05em; }
+  .navlinks a{ color:var(--text-dim); text-decoration:none; text-transform:uppercase; transition:color .15s; }
+  .navlinks a:hover{ color: var(--amber); }
+  .navlinks .idx{ color: var(--text-faint); margin-right:6px; }
+  @media (max-width:720px){ .navlinks{ display:none; } }
+
+  .hero{ padding: 64px 0 20px; border-bottom:1px solid var(--border); }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color: var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{ content:""; width:26px; height:1px; background:var(--amber); display:inline-block; }
+  h1.name{
+    font-family: var(--disp); font-weight:700;
+    font-size: clamp(38px, 7vw, 68px);
+    letter-spacing: -0.01em;
+    line-height:1.02;
+  }
+  .role{
+    font-family: var(--disp); font-weight:500; color: var(--text-dim);
+    font-size: clamp(15px, 2.4vw, 20px);
+    margin-top:14px; max-width: 680px;
+  }
+  .role b{ color:var(--text); font-weight:600; }
+
+  .contact-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+  .chip{
+    font-family: var(--mono); font-size:12.5px; color: var(--text-dim);
+    border:1px solid var(--border-strong); border-radius: var(--radius);
+    padding:8px 12px; text-decoration:none; display:flex; align-items:center; gap:8px;
+    background: var(--panel-2); transition: border-color .15s, color .15s;
+  }
+  .chip:hover{ border-color: var(--amber); color: var(--text); }
+  .chip .k{ color: var(--teal); }
+
+  .scope{
+    margin-top:44px; border:1px solid var(--border); border-radius: var(--radius);
+    background:
+      repeating-linear-gradient(to right, rgba(232,238,246,0.035) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(to bottom, rgba(232,238,246,0.035) 0 1px, transparent 1px 20px),
+      var(--panel-2);
+    overflow:hidden; position:relative;
+  }
+  .scope-label{
+    position:absolute; top:10px; left:14px; font-family:var(--mono); font-size:10.5px;
+    letter-spacing:0.08em; color: var(--text-faint); z-index:2; text-transform:uppercase;
+  }
+  .scope-legend{
+    position:absolute; top:10px; right:14px; display:flex; gap:14px; z-index:2;
+    font-family:var(--mono); font-size:10.5px; letter-spacing:0.04em;
+  }
+  .scope-legend span{ display:flex; align-items:center; gap:6px; }
+  .swatch{ width:10px; height:2px; display:inline-block; }
+  .scope svg{
+    display:block; width:1600px; max-width:none; height:130px;
+    animation: scroll-wave 14s linear infinite;
+  }
+  @keyframes scroll-wave{ from{ transform:translateX(0);} to{ transform:translateX(-800px);} }
+  @media (prefers-reduced-motion: reduce){ .scope svg{ animation:none; } }
+  .scope-foot{ padding:8px 14px 12px; font-family:var(--mono); font-size:10.5px; color:var(--text-faint); }
+
+  section{ padding: 74px 0; border-bottom:1px solid var(--border); }
+  .sec-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:34px; }
+  .sec-num{ font-family:var(--mono); color:var(--amber); font-size:13px; }
+  h2{ font-family:var(--disp); font-size: clamp(20px,3vw,26px); font-weight:600; letter-spacing:-0.01em; }
+  .sec-rule{ flex:1; height:1px; background:var(--border); }
+
+  .desc-panel{
+    background:var(--panel); border-left:2px solid var(--amber); border-radius: var(--radius);
+    padding: 26px 28px; font-size:15.5px; color: var(--text); max-width:820px;
+  }
+  .competencies{ margin-top:26px; display:grid; grid-template-columns: 1fr 1fr; gap:10px 28px; }
+  @media (max-width:640px){ .competencies{ grid-template-columns:1fr; } }
+  .competencies li{
+    list-style:none; display:flex; gap:10px; font-size:14px; color:var(--text-dim);
+  }
+  .competencies li::before{ content:"—"; color:var(--teal); flex-shrink:0; }
+
+  .feat-grid{ display:flex; flex-wrap:wrap; gap:10px; }
+  .feat-tag{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.02em;
+    border:1px solid var(--border-strong); border-radius:var(--radius);
+    padding:9px 14px; color:var(--text); background:var(--panel-2);
+  }
+
+  .timeline{ position:relative; padding-left:26px; }
+  .timeline::before{
+    content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px;
+    background: linear-gradient(var(--amber), var(--teal));
+  }
+  .tl-item{ position:relative; margin-bottom:46px; }
+  .tl-item:last-child{ margin-bottom:0; }
+  .tl-item::before{
+    content:""; position:absolute; left:-26px; top:6px; width:11px; height:11px;
+    border-radius:50%; background:var(--bg); border:2px solid var(--amber);
+  }
+  .tl-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 20px; }
+  .tl-title{ font-family:var(--disp); font-size:18px; font-weight:600; }
+  .tl-dates{ font-family:var(--mono); font-size:12px; color:var(--text-faint); white-space:nowrap; }
+  .tl-company{ font-family:var(--mono); font-size:12.5px; color:var(--teal); margin-top:4px; letter-spacing:0.02em; }
+  .tl-bullets{ margin-top:14px; display:grid; gap:8px; }
+  .tl-bullets li{ list-style:none; display:flex; gap:10px; font-size:14.5px; color:var(--text-dim); }
+  .tl-bullets li::before{ content:"▸"; color:var(--amber); flex-shrink:0; font-size:12px; margin-top:3px; }
+
+  .proj-grid{ display:grid; grid-template-columns: repeat(2,1fr); gap:16px; }
+  @media (max-width:720px){ .proj-grid{ grid-template-columns:1fr; } }
+  .proj-card{
+    background:var(--panel); border-top:2px solid var(--teal); border-radius:var(--radius);
+    padding:22px 22px 24px; display:block; text-decoration:none; color:inherit;
+  }
+  a.proj-card:hover{ border-top-color: var(--amber); }
+  .proj-name{ font-family:var(--disp); font-size:16.5px; font-weight:600; }
+  .proj-meta{ font-family:var(--mono); font-size:11.5px; color:var(--text-faint); margin-top:6px; letter-spacing:0.03em; text-transform:uppercase; }
+  .proj-desc{ margin-top:12px; font-size:14px; color:var(--text-dim); }
+
+  .spec-table{ width:100%; border-collapse:collapse; font-size:14px; }
+  .spec-table th{
+    text-align:left; font-family:var(--mono); font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--text-faint); font-weight:500;
+    padding:0 16px 12px; border-bottom:1px solid var(--border-strong);
+  }
+  .spec-table td{ padding:14px 16px; border-bottom:1px solid var(--border); vertical-align:top; }
+  .spec-table tr:last-child td{ border-bottom:none; }
+  .spec-table td.param{ font-family:var(--mono); color:var(--amber); font-size:13px; white-space:nowrap; width:220px; }
+  .spec-table td.val{ color:var(--text-dim); }
+  @media (max-width:640px){
+    .spec-table, .spec-table thead, .spec-table tbody, .spec-table th, .spec-table td, .spec-table tr{ display:block; }
+    .spec-table thead{ display:none; }
+    .spec-table tr{ padding:14px 0; border-bottom:1px solid var(--border); }
+    .spec-table td{ border:none; padding:2px 0; }
+    .spec-table td.param{ width:auto; }
+  }
+
+  .ed-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  @media (max-width:720px){ .ed-grid{ grid-template-columns:1fr; } }
+  .ed-card{ background:var(--panel); border-radius:var(--radius); padding:22px; }
+  .ed-label{ font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal); }
+  .ed-title{ font-family:var(--disp); font-weight:600; font-size:16px; margin-top:10px; }
+  .ed-sub{ font-size:13.5px; color:var(--text-dim); margin-top:6px; }
+  .ed-sub2{ font-family:var(--mono); font-size:11.5px; color:var(--text-faint); margin-top:8px; }
+
+  footer{ padding: 60px 0 50px; }
+  .order-panel{
+    background: linear-gradient(135deg, var(--amber-dim), var(--teal-dim));
+    border:1px solid var(--border-strong); border-radius: var(--radius);
+    padding: 36px 32px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:26px; align-items:center;
+  }
+  .order-panel h3{ font-family:var(--disp); font-size:22px; font-weight:600; max-width:440px; }
+  .order-panel p{ color:var(--text-dim); font-size:14px; margin-top:8px; max-width:440px; }
+  .order-actions{ display:flex; flex-direction:column; gap:10px; align-items:flex-start; }
+  .btn{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.03em;
+    padding:11px 18px; border-radius:var(--radius); text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{ background:var(--amber); color:#151005; font-weight:600; }
+  .btn-secondary{ border:1px solid var(--border-strong); color:var(--text); }
+  .fine{ margin-top:40px; text-align:center; font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:0.04em; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">ARIKARAN<span class="dot">.</span>GR <span style="color:var(--text-faint)">// datasheet</span></div>
+    <nav class="navlinks">
+      <a href="#description"><span class="idx">01</span>Description</a>
+      <a href="#experience"><span class="idx">02</span>Experience</a>
+      <a href="#projects"><span class="idx">03</span>Applications</a>
+      <a href="#skills"><span class="idx">04</span>Specs</a>
+      <a href="#contact"><span class="idx">05</span>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero" style="border-bottom:none; padding-bottom:0;">
+    <div class="eyebrow">Datasheet · Rev 2026.11 · Embedded Systems &amp; Medical IoT</div>
+    <h1 class="name">Arikaran G R</h1>
+    <p class="role">Senior Software Engineer specializing in <b>automotive ECU development</b>, <b>AUTOSAR</b>, and <b>connected medical devices</b> — 5+ years across automotive ECUs, machine vision, and medical IoT. <b>Automotive → Firmware → Cloud → Patient.</b></p>
+
+    <div class="contact-row">
+      <a class="chip" href="tel:+919940938464"><span class="k">TEL</span>+91 99409 38464</a>
+      <a class="chip" href="mailto:arikaranrajesh@gmail.com"><span class="k">MAIL</span>arikaranrajesh@gmail.com</a>
+      <a class="chip" href="https://www.linkedin.com/in/arikaran-gr" target="_blank" rel="noopener"><span class="k">LI</span>linkedin.com/in/arikaran-gr</a>
+      <a class="chip" href="https://github.com/arikarangr-ux" target="_blank" rel="noopener"><span class="k">GH</span>github.com/arikarangr-ux</a>
+      <a class="chip" href="https://www.instagram.com/its_arikaran" target="_blank" rel="noopener"><span class="k">IG</span>@its_arikaran</a>
+    </div>
+
+    <div class="scope ticked">
+      <div class="scope-label">CAN Bus — Differential Pair</div>
+      <div class="scope-legend">
+        <span><i class="swatch" style="background:var(--amber)"></i>CAN_H</span>
+        <span><i class="swatch" style="background:var(--teal)"></i>CAN_L</span>
+      </div>
+      <svg id="wave" viewBox="0 0 1600 130" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="65" x2="1600" y2="65" stroke="rgba(232,238,246,0.14)" stroke-dasharray="2 6" stroke-width="1"/>
+        <path id="canH" fill="none" stroke="#E8A33D" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
+        <path id="canL" fill="none" stroke="#3FD1C9" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
+      </svg>
+      <div class="scope-foot">2.0V/DIV · 1μs/DIV · nominal bit rate 500 kbps</div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+
+  <section id="description">
+    <div class="sec-head"><span class="sec-num">01</span><h2>General Description</h2><div class="sec-rule"></div></div>
+    <div class="desc-panel">
+      Senior software engineer with 5+ years across automotive embedded systems, industrial machine vision and connected medical devices. Started in AUTOSAR-based ECU integration and power electronics firmware for Honda, Porsche and Daimler; now works end to end on a patient-monitoring medical IoT platform, from device provisioning and firmware operations to AWS cloud infrastructure and L3/L4 issue resolution at clinical sites. Proficient in Embedded C, CAN/UDS, Infineon AURIX and STM32, working to ISO 26262, ASPICE and IEC 62304.
+    </div>
+    <ul class="competencies">
+      <li>Proficient in Embedded C and C++ for scalable, efficient firmware</li>
+      <li>Hands-on AUTOSAR BSW integration and system-level configuration</li>
+      <li>ECU integration, debugging, and validation across powertrain systems</li>
+      <li>CAN, I2C, UART, SPI for real-time embedded applications</li>
+      <li>PWM and PID control algorithm design for power conversion</li>
+      <li>RTOS-based task scheduling and real-time performance tuning</li>
+      <li>Medical IoT device provisioning, firmware operations and AWS cloud</li>
+      <li>UDS diagnostics, bootloader/flashing and ISO 26262 functional safety</li>
+    </ul>
+  </section>
+
+  <section id="features">
+    <div class="sec-head"><span class="sec-num">—</span><h2>Areas of Expertise</h2><div class="sec-rule"></div></div>
+    <div class="feat-grid">
+      <span class="feat-tag">Embedded Software Development</span>
+      <span class="feat-tag">Firmware Development</span>
+      <span class="feat-tag">RTOS-Based Systems</span>
+      <span class="feat-tag">AUTOSAR Architecture &amp; Integration</span>
+      <span class="feat-tag">CAN &amp; Communication Protocols</span>
+      <span class="feat-tag">Software Testing &amp; Validation</span>
+      <span class="feat-tag">Automotive ECU Development</span>
+      <span class="feat-tag">Power Electronics Systems</span>
+      <span class="feat-tag">Machine Vision Systems</span>
+      <span class="feat-tag">Medical IoT &amp; Connected Devices</span>
+      <span class="feat-tag">AWS Cloud Infrastructure</span>
+      <span class="feat-tag">UDS Diagnostics</span>
+      <span class="feat-tag">Functional Safety (ISO 26262)</span>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Experience</h2><div class="sec-rule"></div></div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <div class="tl-title">Senior Software Engineer</div>
+          <div class="tl-dates">JUN 2026 — PRESENT</div>
+        </div>
+        <div class="tl-company">CitiusTech · Bengaluru</div>
+        <ul class="tl-bullets">
+          <li>Support Analog Devices Inc. (ADI) on a healthcare platform for continuous patient monitoring and connected medical devices, working within IEC 62304 / ISO 13485 quality processes.</li>
+          <li>Handle device provisioning, firmware operations and AWS cloud infrastructure for wearable sensor and base station hardware.</li>
+          <li>Resolve L3/L4 complaints and issues across clinical deployment sites.</li>
+          <li>Work across the full device lifecycle: logistics, provisioning, onboarding and decommissioning.</li>
+          <li>Write SOPs and technical documentation for platform operations.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <div class="tl-title">Project Solution Engineer / Application Engineer</div>
+          <div class="tl-dates">JUN 2025 — FEB 2026</div>
+        </div>
+        <div class="tl-company">OPT Machine Vision Tech Co., Ltd.</div>
+        <ul class="tl-bullets">
+          <li>Designed and developed machine vision solutions for industrial automation using Smart3 tools.</li>
+          <li>Implemented image processing and inspection algorithms using C programming.</li>
+          <li>Configured and calibrated vision systems to precision measurement and quality standards.</li>
+          <li>Conducted system integration, debugging, and optimization for real-time inspection systems.</li>
+          <li>Collaborated with global teams to deploy and validate machine vision applications.</li>
+          <li>Completed onsite international training to enhance expertise in vision tools and algorithms.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <div class="tl-title">Member Technical Staff</div>
+          <div class="tl-dates">SEP 2021 — JUN 2025</div>
+        </div>
+        <div class="tl-company">HCL Technologies Ltd.</div>
+        <ul class="tl-bullets">
+          <li>Contributed to automotive ECU software integration across multiple powertrain projects.</li>
+          <li>Performed AUTOSAR-based BSW integration and managed complete software build processes.</li>
+          <li>Executed system-level testing and validation aligned with SDLC V-Model methodologies.</li>
+          <li>Developed and optimized firmware including PWM configuration and PID control.</li>
+          <li>Implemented real-time task scheduling using RTOS for efficient execution.</li>
+          <li>Conducted code reviews and ensured compliance with MISRA-C standards.</li>
+          <li>Used CANoe, ECU-Test, and INCA for diagnostics, testing, and calibration.</li>
+          <li>Performed ECU resource analysis including CPU load, stack usage, and performance.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Applications</h2><div class="sec-rule"></div></div>
+    <div class="proj-grid" style="margin-bottom:16px;">
+      <a class="proj-card ticked" href="https://github.com/arikarangr-ux/uds-server-c" target="_blank" rel="noopener">
+        <div class="proj-name">uds-server-c ↗</div>
+        <div class="proj-meta">Open source · C99 · GitHub</div>
+        <div class="proj-desc">UDS (ISO 14229-1) diagnostic server: sessions, SecurityAccess with lockout, DIDs, NRCs and S3 timer. Unit tested, CI with ASan/UBSan.</div>
+      </a>
+      <a class="proj-card ticked" href="https://github.com/arikarangr-ux/stm32-mcal-drivers" target="_blank" rel="noopener">
+        <div class="proj-name">stm32-mcal-drivers ↗</div>
+        <div class="proj-meta">Open source · C · STM32F4 · GitHub</div>
+        <div class="proj-desc">AUTOSAR MCAL-style UART and ADC drivers with Det error reporting, unit tested on the host against fake registers and cross-compiled for Cortex-M4.</div>
+      </a>
+      <a class="proj-card ticked" href="https://github.com/arikarangr-ux/can-bus-simulator" target="_blank" rel="noopener">
+        <div class="proj-name">can-bus-simulator ↗</div>
+        <div class="proj-meta">Open source · Python · GitHub</div>
+        <div class="proj-desc">DBC-driven EV powertrain CAN simulator (BMS, inverter, DC-DC) with E2E checks: alive counters, CRC-8 SAE J1850, timeouts and fault injection.</div>
+      </a>
+      <div class="proj-card ticked">
+        <div class="proj-name">Medical IoT Platform (ADI)</div>
+        <div class="proj-meta">Senior Software Engineer · Jun 2026 – Present</div>
+        <div class="proj-desc">Continuous patient monitoring: device provisioning, firmware operations, AWS cloud infrastructure and L3/L4 support for wearable sensors and base stations.</div>
+      </div>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card ticked">
+        <div class="proj-name">Apple D94 Project</div>
+        <div class="proj-meta">Project Solution Engineer · Jun 2025 – Feb 2026</div>
+        <div class="proj-desc">Machine vision development using Smart3 tool for industrial automation inspection systems, including debugging, optimization, and validation.</div>
+      </div>
+      <div class="proj-card ticked">
+        <div class="proj-name">Honda DC-DC Converter Firmware</div>
+        <div class="proj-meta">Firmware Engineer · Jul 2024 – Jun 2025</div>
+        <div class="proj-desc">PWM and PID tuning, RTOS scheduler design, PMBus communication, fault manager, thermal stability, and power optimization.</div>
+      </div>
+      <div class="proj-card ticked">
+        <div class="proj-name">Inverter (Porsche)</div>
+        <div class="proj-meta">Software Engineer — ECU Integration · Sep 2022 – Jul 2024</div>
+        <div class="proj-desc">AUTOSAR integration, ECU testing, MISRA compliance, automation testing, and system validation.</div>
+      </div>
+      <div class="proj-card ticked">
+        <div class="proj-name">Daimler Project</div>
+        <div class="proj-meta">Software Engineer — ECU Integration · Dec 2021 – Sep 2022</div>
+        <div class="proj-desc">ECU integration, ESP/iBooster systems, validation, automation, and AUTOSAR architecture.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Electrical Characteristics</h2><div class="sec-rule"></div></div>
+    <table class="spec-table">
+      <thead><tr><th>Parameter</th><th>Specification</th></tr></thead>
+      <tbody>
+        <tr><td class="param">Programming</td><td class="val">C, C++, Python, Embedded C</td></tr>
+        <tr><td class="param">Comm. Protocols</td><td class="val">CAN, I2C, UART, SPI</td></tr>
+        <tr><td class="param">Microcontrollers</td><td class="val">Infineon AURIX, STM32, ARM Cortex-M</td></tr>
+        <tr><td class="param">Automotive</td><td class="val">AUTOSAR (BSW, MCAL), UDS diagnostics, bootloader / flashing, MISRA-C</td></tr>
+        <tr><td class="param">Standards</td><td class="val">ISO 26262, ASPICE, IEC 62304, ISO 13485, V-Model</td></tr>
+        <tr><td class="param">Cloud &amp; IoT</td><td class="val">AWS, device provisioning, firmware operations, TCP/IP</td></tr>
+        <tr><td class="param">Operating Systems</td><td class="val">RTOS, Linux, Embedded Linux (Yocto)</td></tr>
+        <tr><td class="param">Tools</td><td class="val">Vector DaVinci, EB Tresos, CANoe, CANalyzer, Lauterbach Trace32, INCA, ECU-Test, UDE, DOORS, Cantata, Jira, GitHub</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="education" style="border-bottom:none;">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Education &amp; Qualification</h2><div class="sec-rule"></div></div>
+    <div class="ed-grid">
+      <div class="ed-card">
+        <div class="ed-label">Education</div>
+        <div class="ed-title">B.E., Electronics &amp; Communication Engineering</div>
+        <div class="ed-sub">Panimalar Engineering College, Chennai</div>
+        <div class="ed-sub2">JUL 2017 – APR 2021 · CGPA 7.96/10</div>
+      </div>
+      <div class="ed-card">
+        <div class="ed-label">Education</div>
+        <div class="ed-title">MBA, AI &amp; Data Science (part-time)</div>
+        <div class="ed-sub">SRM Institute of Science and Technology</div>
+        <div class="ed-sub2">2025 – 2027 (EXPECTED)</div>
+      </div>
+      <div class="ed-card">
+        <div class="ed-label">Certification</div>
+        <div class="ed-title">SDE with Applied AI — Certificate of Consistent Excellence</div>
+        <div class="ed-sub">Vishlesan i-Hub, IIT Patna × Masai</div>
+        <div class="ed-sub2">2026 · ID IITP_SDAITAM_2602042</div>
+      </div>
+      <div class="ed-card">
+        <div class="ed-label">Certification</div>
+        <div class="ed-title">Advanced Course in Embedded Systems</div>
+        <div class="ed-sub">Vector India Pvt. Ltd. — C, C++, Data Structures, 8051, Embedded C, ARM</div>
+        <div class="ed-sub2">APR 2021 – OCT 2021</div>
+      </div>
+      <div class="ed-card">
+        <div class="ed-label">Training</div>
+        <div class="ed-title">Smart3 Vision Tool Training</div>
+        <div class="ed-sub">OPT Machine Vision, China</div>
+        <div class="ed-sub2">2025 – 2026</div>
+      </div>
+      <div class="ed-card">
+        <div class="ed-label">Focus Areas</div>
+        <div class="ed-title">Powertrain · Power Electronics · Vision · Medical IoT</div>
+        <div class="ed-sub">ESP/iBooster, DC-DC converters, industrial inspection systems, continuous patient monitoring</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="wrap">
+  <footer id="contact">
+    <div class="order-panel ticked">
+      <div>
+        <h3>Open to embedded, automotive &amp; medical IoT roles</h3>
+        <p>Reach out directly — available for firmware, ECU integration, AUTOSAR and medical device positions in India and Europe (open to relocation with visa sponsorship).</p>
+      </div>
+      <div class="order-actions">
+        <a class="btn btn-primary" href="mailto:arikaranrajesh@gmail.com">Email Arikaran →</a>
+        <a class="btn btn-secondary" href="tel:+919940938464">Call +91 99409 38464</a>
+        <a class="btn btn-secondary" href="https://github.com/arikarangr-ux" target="_blank" rel="noopener">GitHub arikarangr-ux</a>
+        <a class="btn btn-secondary" href="https://www.instagram.com/its_arikaran" target="_blank" rel="noopener">Instagram @its_arikaran</a>
+      </div>
+    </div>
+    <div class="fine">ARIKARAN G R · EMBEDDED-SW-ENG · REV 2026.11 · PAGE 1/1</div>
+  </footer>
+</div>
+
+<script>
+  (function(){
+    var bits = [1,0,1,1,0,0,1,0,1,1,1,0,0,1,0,1,0,0,1,1];
+    var unit = 40;
+
+    function buildPath(activeY, restY, xOffset){
+      var d = "M" + xOffset + "," + restY;
+      var prevY = restY;
+      bits.forEach(function(b, i){
+        var x0 = xOffset + i*unit;
+        var x1 = x0 + unit;
+        var y = b ? activeY : restY;
+        var riseX = x0 + 6;
+        d += " L" + x0 + "," + prevY + " L" + riseX + "," + y + " L" + (x1-6) + "," + y;
+        prevY = y;
+      });
+      d += " L" + (xOffset + bits.length*unit) + "," + prevY;
+      return d;
+    }
+
+    var dH = buildPath(35, 65, 0) + " " + buildPath(35, 65, 800);
+    var dL = buildPath(95, 65, 0) + " " + buildPath(95, 65, 800);
+
+    document.getElementById('canH').setAttribute('d', dH);
+    document.getElementById('canL').setAttribute('d', dL);
+  })();
+</script>
+
+</body>
+</html>
